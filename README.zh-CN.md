@@ -1,8 +1,10 @@
-[English](README.md) | 简体中文
+
 # bookSlice · 电子书切片工具
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
+[English](README.md) | 简体中文
 
 把一本很长的电子书（.docx / .pdf）按目录切出你需要的章节，导出为：
 
