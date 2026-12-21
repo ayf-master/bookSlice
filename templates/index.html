@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bookSlice · 电子书切片工具</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=3) }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">📖</span>
+        <div>
+          <h1>bookSlice</h1>
+          <p class="subtitle">上传电子书 → 勾选章节 → 导出切片（docx / pdf / txt / 页面图片）</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 上传区 -->
+    <section id="upload-box" class="card">
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-icon" aria-hidden="true">📚</div>
+        <p class="drop-title">拖拽 .docx / .pdf 电子书到这里，或</p>
+        <label class="btn primary btn-lg">
+          选择文件
+          <input type="file" id="file-input" accept=".docx,.pdf" hidden>
+        </label>
+        <p class="hint">最大 200MB · Word 按标题样式识别目录 · PDF 按书签 / OCR 识别</p>
+      </div>
+      <div id="upload-status" class="status hidden"></div>
+    </section>
+
+    <!-- 目录区 -->
+    <section id="toc-section" class="card hidden">
+      <div class="card-head">
+        <h2 id="book-title">—</h2>
+        <div class="toolbar-actions">
+          <input type="search" id="search-input" placeholder="🔍 输入章节名过滤…" autocomplete="off">
+          <button class="btn" id="btn-expand">展开全部</button>
+          <button class="btn" id="btn-collapse">折叠</button>
+          <button class="btn" id="btn-select-all">全选</button>
+          <button class="btn" id="btn-clear">清空</button>
+        </div>
+      </div>
+      <div class="toc-meta">
+        <p class="hint" id="selection-count">已选 0 个章节</p>
+        <p class="hint" id="mode-hint"></p>
+      </div>
+      <div id="tree" class="tree"></div>
+
+      <!-- plain 模式：段落区间选择 -->
+      <div id="plain-picker" class="hidden">
+        <p class="hint">未检测到章节结构，改为逐项选择：点击条目切换选中，导出时按选中项切片。</p>
+        <div id="plain-list" class="plain-list"></div>
+      </div>
+    </section>
+
+    <!-- 导出区 -->
+    <section id="export-section" class="card hidden">
+      <div class="card-head">
+        <h2>导出切片</h2>
+        <p class="hint">docx 保留原排版（PDF 书的 docx 为文本版）；txt / md 适合直接喂给 AI；页面图片按章节页打包。</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn primary hidden" id="btn-export-pdf">⬇ 下载 PDF</button>
+        <button class="btn primary" id="btn-export-docx">⬇ 下载 docx</button>
+        <button class="btn primary" id="btn-export-txt">⬇ 下载 txt</button>
+        <button class="btn" id="btn-export-images">🖼 页面图片 (zip)</button>
+        <button class="btn" id="btn-export-all">📦 打包全部 (zip)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="hint">bookSlice · 本地运行，文件不出本机</p>
+  </footer>
+
+  <!-- loading 遮罩 -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="spinner"></div>
+      <p id="overlay-text">处理中…</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='app.js', v=3) }}"></script>
+</body>
+</html>
